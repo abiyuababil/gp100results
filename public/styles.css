@@ -1342,49 +1342,81 @@ select {
     white-space: nowrap;
   }
 
+  /* Compact single-row tabs + tools header on mobile (no lonely Results row) */
+  .sub-nav {
+    position: static;
+  }
+
   .sub-nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
     gap: 8px;
     padding-top: 8px;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }
 
   .sub-nav-tabs {
-    width: 100%;
-    justify-content: flex-start;
+    width: auto;
+    gap: 6px;
   }
 
   .nav-pill,
   .nav-link {
-    min-height: 42px;
+    min-height: 40px;
     padding: 0 12px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
 
   .sub-nav-tools {
-    width: 100%;
-    gap: 8px;
+    display: contents;
   }
 
   .nav-search-wrap {
-    flex: 1;
+    grid-column: 1 / -1;
+    order: 3;
+    width: 100%;
     min-width: 0;
   }
 
   .nav-search-wrap input {
     width: 100%;
-    min-height: 44px;
+    min-height: 42px;
     font-size: 0.9rem;
   }
 
   .icon-tool-btn,
   .theme-toggle {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
   }
 
+  /* Put Refresh & Dark Mode side-by-side cleanly on row 1 right side */
+  #refreshBtn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin-right: 48px;
+  }
+
+  #themeToggleBtn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  /* Show full GP100 banner on mobile without cropping the GP100 logo or text */
+  .banner-media {
+    max-height: none;
+  }
+
   .banner-img {
-    height: 132px;
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    background: #0b0d0c;
   }
 
   .distance-strip {
@@ -1425,17 +1457,18 @@ select {
   }
 
   .filter-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 12px 14px;
     gap: 10px;
   }
 
   .filter-item select {
-    min-height: 44px;
+    min-height: 42px;
   }
 
   .btn-reset-filter {
-    grid-column: 1 / -1;
-    min-height: 44px;
+    grid-column: auto;
+    min-height: 42px;
   }
 
   .results-meta-row {
@@ -1617,7 +1650,7 @@ select {
   }
 
   .filter-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cert-actions-top {

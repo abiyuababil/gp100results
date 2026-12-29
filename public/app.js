@@ -350,6 +350,7 @@
   }
 
   async function loadResults(forceRefresh = false) {
+    if (forceRefresh) els.refreshBtn.classList.add('is-loading');
     els.loadingState.classList.remove('hidden');
     els.errorState.classList.add('hidden');
     els.emptyState.classList.add('hidden');
@@ -381,6 +382,8 @@
       els.loadingState.classList.add('hidden');
       els.errorMessage.textContent = err.message || 'Gagal menghubungi Feibot.';
       els.errorState.classList.remove('hidden');
+    } finally {
+      els.refreshBtn.classList.remove('is-loading');
     }
   }
 

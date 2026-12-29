@@ -1,0 +1,12 @@
+{
+  "name": "gp100-results",
+  "version": "1.0.0",
+  "description": "Not Official Gede Pangrango 100 (GP100) Race Results & Certificate Portal mirroring Feibot timing data",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

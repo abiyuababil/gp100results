@@ -556,7 +556,6 @@
             <td>
               <div class="row-actions">
                 <button type="button" class="btn-util btn-sm" data-open-profile="${r.id}">Result</button>
-                <button type="button" class="btn-primary-gp btn-sm" data-open-cert="${r.id}">${r.isFinisher ? 'Certificate' : 'Record'}</button>
               </div>
             </td>
           </tr>
@@ -593,9 +592,8 @@
               <div><span>Gender</span><strong>${genderRank ? '#' + genderRank : '-'}</strong></div>
               <div><span>Age Group</span><strong>${ageRank ? '#' + ageRank : '-'}</strong></div>
             </div>
-            <div class="mobile-actions">
+            <div class="mobile-actions mobile-actions-single">
               <button type="button" class="btn-util btn-sm" data-open-profile="${r.id}">Result & Splits</button>
-              <button type="button" class="btn-primary-gp btn-sm" data-open-cert="${r.id}">${r.isFinisher ? 'Certificate' : 'Record'}</button>
             </div>
           </article>
         `;
@@ -711,11 +709,8 @@
     const runnerId = params.get('runner');
     const bib = params.get('bib');
 
-    if (certId) {
-      openAthleteProfile(certId, false);
-      openCertModal(certId);
-    } else if (runnerId) {
-      openAthleteProfile(runnerId, false);
+    if (certId || runnerId) {
+      openAthleteProfile(certId || runnerId, false);
     } else if (bib) {
       state.search = bib;
       els.searchInput.value = bib;
@@ -723,7 +718,7 @@
     }
   }
 
-  // Event Listeners
+  // Event Listeners (certificate UI hidden)
   els.themeToggleBtn.addEventListener('click', () => {
     applyTheme(!document.body.classList.contains('dark-mode'));
   });
@@ -816,39 +811,10 @@
     const profileBtn = e.target.closest('[data-open-profile]');
     if (profileBtn) {
       openAthleteProfile(profileBtn.dataset.openProfile);
-      return;
-    }
-    const certBtn = e.target.closest('[data-open-cert]');
-    if (certBtn) {
-      openCertModal(certBtn.dataset.openCert);
-      return;
-    }
-    if (e.target === els.certModal) closeCertModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !els.certModal.classList.contains('hidden')) {
-      closeCertModal();
     }
   });
 
-  els.profileOpenCertBtn.addEventListener('click', () => {
-    if (state.activeRunner) openCertModal(state.activeRunner.id);
-  });
   els.profileCopyLinkBtn.addEventListener('click', () => copyShareLink('runner'));
-  els.closeCertModalBtn.addEventListener('click', closeCertModal);
-  els.certCopyLinkBtn.addEventListener('click', () => copyShareLink('cert'));
-  els.certDownloadBtn.addEventListener('click', downloadCertificatePng);
-  els.certPrintBtn.addEventListener('click', printCertificate);
-
-  document.querySelectorAll('[data-cert-format]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-cert-format]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.certFormat = btn.dataset.certFormat;
-      renderActiveCertificate();
-    });
-  });
 
   initTheme();
   loadResults(false);

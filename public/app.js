@@ -408,7 +408,7 @@
         `<button type="button" class="dist-tile ${active ? 'active' : ''}" role="tab" style="background:${meta.color}" data-category="${escapeHtml(cat.name)}">
           <span class="dist-title">${meta.label}</span>
           <span class="dist-spec">${meta.elev} | ${meta.cot}</span>
-          <span class="dist-count">${cat.finishers}/${cat.total} fin</span>
+          <span class="dist-count">${cat.finishers} / ${cat.total} finisher</span>
         </button>`
       );
     }
